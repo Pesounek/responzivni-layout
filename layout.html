@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responzivni layout</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    background: #e6e6e6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+.pc-text { display: none; }
+.mobil-text { display: block; }
+.tablet-text { display: none; }
+
+.okraj {
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: white;
+}
+
+.hlavicka {
+    background: #0071b9;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.hlavicka-stred {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 30px;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.hlavicka-leva {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-size: 42px;
+    color: white;
+    font-weight: 300;
+}
+
+.hledani {
+    display: none; 
+    height: 45px;
+    width: 480px; 
+    gap: 5px; 
+}
+
+.hledani-input {
+    background: #8ebce5;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    color: white;
+    font-size: 20px;
+}
+
+.lupa {
+    background: #8ebce5;
+    width: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 20px;
+}
+
+.menu {
+    width: 45px;
+    height: 45px;
+    background: #8ebce5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.menu span {
+    width: 22px;
+    height: 3px;
+    background: white;
+}
+
+main {
+    padding: 30px 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.obsah {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 30px;
+    flex-grow: 1;
+}
+
+.boxy {
+    display: grid;
+    gap: 30px;
+}
+
+.zluta-rada, .oranzova-rada, .cervena-rada {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 30px;
+}
+
+.box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    color: white;
+    height: 110px; 
+}
+
+.zluty { background: #fcae3f; }
+.zluty-ram { border: 5px solid #d4831d; color: #d4831d; }
+.oranzovy { background: #f05b29; }
+
+.cerveny {
+    background: #c52733;
+    position: relative;
+}
+
+.cerveny::after {
+    content: "";
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+}
+
+.sidebar {
+    background: #00a89d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: white;
+    min-height: 200px;
+}
+
+.paticka {
+    background: #663399;
+    padding: 30px 20px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.paticka-stred {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 30px;
+}
+
+.box-dole {
+    background: #a890c8;
+    height: 80px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    color: white;
+}
+
+.dole-1, .dole-2 { display: none; }
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hlavicka-stred { padding: 0 80px; }
+    main { padding: 30px 80px; }
+    .paticka { padding: 30px 80px; }
+
+    .oranzova-rada { display: none; } 
+    
+    .zluta-rada, .cervena-rada { grid-template-columns: 1fr 1fr; }
+    .box { height: 160px; } 
+    .sidebar { min-height: 250px; }
+    
+    .paticka-stred { grid-template-columns: 1fr 1fr; }
+    .dole-1, .dole-2 { display: flex; }
+    .dole-3 { grid-column: 1 / -1; } 
+    
+    .box-dole { height: 80px; }
+    
+    .pc-text { display: none; }
+    .mobil-text { display: none; }
+    .tablet-text { display: block; }
+}
+
+
+@media (min-width: 1024px) {
+    .hlavicka-stred { padding: 0 20px; }
+    main { padding: 30px 20px; }
+    .paticka { padding: 30px 20px; }
+
+    .pc-text { display: inline; } 
+    .mobil-text { display: none; }
+    .tablet-text { display: none; }
+    
+    .hlavicka-stred { grid-template-columns: 1fr 300px; }
+    .hledani { 
+        display: flex; 
+        grid-column: 1; 
+        justify-self: end; 
+        transform: translateX(160px); 
+    }
+    .menu { display: none; } 
+    
+    .obsah { grid-template-columns: 1fr 300px; }
+    .boxy { grid-template-rows: 3fr 3fr 4fr; }
+    
+    .box { height: 100%; min-height: 0; }
+    .sidebar { height: 100%; min-height: 0; }
+    
+    .zluta-rada { grid-template-columns: repeat(4, 1fr); }
+    .oranzova-rada { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .cervena-rada { grid-template-columns: 1fr 1fr; }
+    
+    .dole-1, .dole-2 { display: flex; }
+    .paticka-stred { grid-template-columns: repeat(3, 1fr); }
+    .box-dole { height: 140px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hlavicka">
+    <div class="okraj pc-text">Hlavička</div>
+    <div class="hlavicka-stred">
+        <div class="hlavicka-leva">
+            <div class="logo">Logo</div>
+            <div class="hledani">
+                <div class="hledani-input">Navigace</div>
+                <div class="lupa">🔍</div>
+            </div>
+            <div class="menu">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="pc-text"></div> 
+    </div>
+</div>
+
+<main>
+    <div class="obsah">
+        <div class="boxy">
+            <div class="zluta-rada">
+                <div class="box zluty">Box 1</div>
+                <div class="box zluty">Box 2</div>
+                <div class="box zluty zluty-ram">Box 3</div>
+                <div class="box zluty">Box 4</div>
+            </div>
+            <div class="oranzova-rada">
+                <div class="box oranzovy"><span class="mobil-text">Box 2</span><span class="pc-text">Box 1</span></div>
+                <div class="box oranzovy"><span class="mobil-text">Box 3</span><span class="pc-text">Box 2</span></div>
+                <div class="box oranzovy"><span class="mobil-text">Box 4</span><span class="pc-text">Box 3</span></div>
+            </div>
+            <div class="cervena-rada">
+                <div class="box cerveny"><span class="mobil-text">Box 3</span><span class="tablet-text">Box 1</span><span class="pc-text">Box 1</span></div>
+                <div class="box cerveny"><span class="mobil-text">Box 4</span><span class="tablet-text">Box 2</span><span class="pc-text">Box 2</span></div>
+            </div>
+        </div>
+        <div class="sidebar">Sidebar</div>
+    </div>
+</main>
+
+<div class="paticka">
+    <div class="okraj pc-text">Patička</div>
+    <div class="paticka-stred">
+        <div class="box-dole dole-1">Box 1</div>
+        <div class="box-dole dole-2">Box 2</div>
+        <div class="box-dole dole-3">Box 3</div>
+    </div>
+</div>
+
+</body>
+</html>
